@@ -148,7 +148,9 @@ def test_bad_references_unique_fields_and_unknown_input(client, inventory):
 def test_concurrent_checkouts_have_one_winner(client, inventory):
     body = checkout_body(inventory)
     with ThreadPoolExecutor(max_workers=2) as executor:
-        responses = list(executor.map(lambda _: client.post(API + "/loans", json=body), range(2)))
+        other = client.post(API + "/members", json={"name": "Other Reader", "email": "other@example.test"}).json()
+        requests = [body, {**body, "member_id": other["id"]}]
+        responses = list(executor.map(lambda request: client.post(API + "/loans", json=request), requests))
     assert sorted(r.status_code for r in responses) == [201, 409]
     assert client.get(API + "/loans").json()["total"] == 1
 
@@ -174,3 +176,24 @@ def test_full_csv_import_is_repeatable_without_resetting_inventory(client):
     assert client.get(API + "/copies").json()["total"] == 50
     assert client.get(API + "/loans").json()["total"] == 1
     assert client.get(API + "/copies?status=on_loan").json()["total"] == 1
+
+
+def test_failed_return_rolls_back_and_leaves_loan_open(client, inventory):
+    loan = client.post(API + "/loans", json=checkout_body(inventory)).json()
+    response = client.post(API + f"/loans/{loan['id']}/return", json={"location_id": 999999})
+    assert response.status_code == 404
+    assert client.get(API + "/loans?status=active").json()["total"] == 1
+    copy = client.get(API + "/copies").json()["items"][0]
+    assert copy["status"] == "on_loan"
+    assert copy["location_id"] == inventory["branch"]["id"]
+
+
+def test_concurrent_stops_cannot_double_book_van(client, inventory):
+    start = datetime.now(timezone.utc) + timedelta(days=7)
+    body = {"mobile_location_id": inventory["van"]["id"],
+            "community_location_id": inventory["community"]["id"],
+            "starts_at": start.isoformat(), "ends_at": (start + timedelta(hours=2)).isoformat()}
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        responses = list(executor.map(lambda _: client.post(API + "/stops", json=body), range(2)))
+    assert sorted(r.status_code for r in responses) == [201, 409]
+    assert client.get(API + "/stops").json()["total"] == 1
