@@ -29,3 +29,5 @@ The tests cover:
 Every test uses its own temporary PostgreSQL schema. The working library remains separate.
 
 The Mac instructions use the same Docker Compose commands. They have not been run on physical Mac hardware; a teammate should confirm their local setup.
+
+A fresh clone from the public GitHub repository was also built as a separate Docker Compose project with a new database. Startup and the 10,000-book seed succeeded, and the same 14 tests passed there. All 100 catalog pages were requested through the running API: 10,000 records were returned without response-validation errors. The main project's containers remained healthy.

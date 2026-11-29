@@ -1,0 +1,14 @@
+Hey Ricky and John, the backend is ready to try:
+https://github.com/BigStupidTech/language-of-computation-week6-assignment-backend
+
+It has books, members, copies, checkouts and returns. It also has locations, transfers and scheduled stops for the traveling library idea. Ricky, you can use the normal library features or the traveling features, whichever fits your frontend.
+
+The README has Windows and Mac setup instructions. Clone it beside the frontend folder, open Docker Desktop, then run:
+docker compose up -d --build --wait
+docker compose exec -T api python -m app.seed
+
+Then open http://localhost:8000/docs to try it. The API contract is at http://localhost:8000/openapi.json. TEAM-HANDOFF.md has a short walkthrough, and all 14 backend tests passed, including from a fresh clone. Each of us gets our own local database.
+
+Can you try it on your computers and let me know if anything is missing for your screens? John, the search, checkout, cross-location return and van visit flow could work for the presentation.
+
+Also, the assignment says December 9, but our earlier chat said December 30 for the backend. Can we confirm that? And please send the frontend repository link so we have both links for submission.
