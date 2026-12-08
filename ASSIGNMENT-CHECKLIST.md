@@ -15,12 +15,12 @@ Backend requirements:
 
 Team actions still needed:
 
-- [ ] Send the backend link and TEAM-HANDOFF.md to Ricky and John.
-- [ ] Teammates clone it beside the frontend, start it and confirm the walkthrough works.
-- [ ] Frontend repository is public, uses React/Vite and has the intended collaborators.
-- [ ] Each frontend student builds a different part on their own branch, then merges to main. The assignment asks for this; presentation work alone is not listed as a replacement.
-- [ ] Test the finished frontend against this backend.
+- [x] Backend link shared in the group chat November 28; handoff instructions are in the repository.
+- [x] Ricky and John report running the backend with the frontend on their Macs.
+- [x] Public React/Vite frontend exists; Micaiah has write access and John contributed PR #2.
+- [x] Ricky built Books, Members and Loans in PR #1; John built Locations in PR #2. Both are merged.
+- [x] Teammates report successful frontend/backend integration. Local frontend testing on Micaiah's Windows computer has not been performed here.
 - [ ] Each student submits both repository URLs in Canvas, one per line.
 - [ ] Prepare the Module 8 presentation.
 
-The group chat's tentative December 30 backend date conflicts with the supplied assignment's December 9 deadline. Confirm that with the group/instructor. This checklist does not claim the team's frontend or submission is finished.
+John clarified that December 30 was a typo for the November 30 backend target. Module 6 submissions are due December 9 at 11:59 PM. The presentation draft is available; final wording, rehearsal and submission remain. The documentation PR is awaiting teammate review and is not merged.
