@@ -1,12 +1,28 @@
 # Module 6 library backend
 
-This is my Module 6 assignment for MSAI-5523. I own the backend for our team. Ricky is working on the frontend and John is preparing the presentation.
+This is my Module 6 assignment for MSAI-5523. I own the backend for our team. Ricky built Books, Members and Loans. John added Locations and Transfers and is preparing the presentation.
 
 This is a general library API: books, physical copies, members, checkouts and returns. It also supports a traveling community library with a book van, inventory transfers and scheduled stops. The frontend can use either idea.
 
 ## Start here (Windows or Mac)
 
 Install Git and [Docker Desktop](https://www.docker.com/products/docker-desktop/). On Windows, use Docker Desktop's WSL 2 / Linux containers setup. On Mac, choose the installer for Apple silicon or Intel. Open Docker Desktop and wait for its engine to run. Python and PostgreSQL do not need to be installed on your computer.
+
+Before cloning, check for an existing week6-assignment-backend folder. If it is this team's repository, use it and run `git pull --ff-only` instead. If it is the professor's demo, preserve it first. On Mac, from ~/workspace/language-of-computation, use this only if week6-demo-backend does not already exist:
+
+~~~bash
+mv week6-assignment-backend week6-demo-backend
+~~~
+
+On Windows, rename the demo folder in File Explorer to an unused name. You can also use a different parent folder for both team repositories. Keep backend and frontend beside each other.
+
+On Mac, open Docker Desktop from Applications or run:
+
+~~~bash
+open -a Docker
+~~~
+
+On either system, run `docker info`. Wait until it shows a Server section without a connection error before running Compose. Having the Docker command installed does not mean the engine is running.
 
 Open **PowerShell** on Windows and run:
 
@@ -134,4 +150,8 @@ For Canvas, each of us submits **both actual repository links**, one per line. T
 
 https://github.com/BigStupidTech/language-of-computation-week6-assignment-backend
 
-Add the team's frontend repository link once it is ready. The supplied assignment says December 9 at 11:59 PM; the chat's tentative December 30 backend date conflicts with that, so the team should confirm the deadline rather than rely on December 30.
+Frontend: https://github.com/ricky-wooten/language-of-computation-week6-assignment-frontend
+
+Module 6 is due December 9, 2026 at 11:59 PM. John clarified that December 30 was a typo for November 30, the original backend target.
+
+Ricky and John have now reported successful Mac runs with the frontend. Their reports are recorded in TESTING.md. For the presentation, see [my backend summary](docs/backend-summary.md) and [draft speaking notes](docs/presentation-notes.md). The summary is a retrospective, not an exported conversation.

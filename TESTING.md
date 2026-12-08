@@ -28,6 +28,11 @@ The tests cover:
 
 Every test uses its own temporary PostgreSQL schema. The working library remains separate.
 
-The Mac instructions use the same Docker Compose commands. They have not been run on physical Mac hardware; a teammate should confirm their local setup.
+At the November 28 check, physical Mac testing had not happened yet. Since then, the team reported:
+
+- John, December 3: the backend ran on his Apple-silicon MacBook Air with Docker Desktop, loaded 10,000 books, and served Ricky's Books, Members and Loans screens at localhost:5173. He suggested clearer Docker startup and existing demo-folder instructions.
+- Ricky, December 7: he reported no Mac setup issues and said the frontend worked with this backend.
+
+These are teammate reports from our group chat, not tests performed on their computers by the Windows test runner. This documentation update adds the suggested setup clarifications. The revised instructions have not yet been retested on a Mac.
 
 A fresh clone from the public GitHub repository was also built as a separate Docker Compose project with a new database. Startup and the 10,000-book seed succeeded, and the same 14 tests passed there. All 100 catalog pages were requested through the running API: 10,000 records were returned without response-validation errors. The main project's containers remained healthy.
